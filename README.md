@@ -10,6 +10,7 @@ XrmToolBox tools for Microsoft Dataverse / Dynamics 365, by Vikash Kumar. Each t
 | <img src="DataQualityStudio/src/DataQualityStudio/Resources/icon32.png" width="20"> **Data Quality Studio** | Dataverse Excel mapping and data quality studio: maps Excel/CSV migration templates to Dataverse columns, validates required fields, data types, choices and lookups, previews the transformed values, reports unmapped columns without stopping, and exports row-level errors with suggested corrections. Mappings are saved as reusable profiles. Read-only: never writes to Dataverse. | `VikashKumar.XrmToolBox.DataQualityStudio` | [README](DataQualityStudio/README.md) |
 | <img src="DiagnosticsWorkbench/src/DiagnosticsWorkbench/Resources/icon32.png" width="20"> **Diagnostics Workbench** | Dataverse developer diagnostics: loads plug-in trace logs by date, table, message and plugin type, groups recurring errors by a normalized exception fingerprint, highlights slow and near-timeout steps against configurable thresholds, rebuilds correlation chains, flags step configuration smells, and exports CSV or a self-contained HTML report. Read-only: never writes to Dataverse. | `VikashKumar.XrmToolBox.DiagnosticsWorkbench` | [README](DiagnosticsWorkbench/README.md) |
 | <img src="ChartDesignerPro/src/ChartDesignerPro/Resources/icon32.png" width="20"> **Chart Designer Pro** | Chart studio for Dataverse model-driven app charts: browse system and personal charts by table, see what each chart shows in plain words, edit its data and presentation XML, check it with 25 rules including Unified Interface compatibility, import and export chart files, and save changes back safely with a conflict check, a confirmation showing the diff, a backup and a publish of only the chart's table. | `VikashKumar.XrmToolBox.ChartDesignerPro` | [README](ChartDesignerPro/README.md) |
+| <img src="DataverseActionStudio/src/DataverseActionStudio/Resources/icon32.png" width="20"> **Dataverse Action Studio** | Guided, safe Dataverse operations on one record: 39 actions across records, security, relationships, calculations, queues, marketing lists, processes, email and utilities, each with a searchable catalogue entry, validation, a review of the exact change and environment, risk-based confirmation (stronger for production-marked connections) and an honest result with redacted diagnostics. | `VikashKumar.XrmToolBox.DataverseActionStudio` | [README](DataverseActionStudio/README.md) |
 
 ## Installing
 In XrmToolBox, open **Tool Library**, search for the tool name and click **Install**. Tools appear there after their NuGet package has been published and approved by XrmToolBox.
@@ -21,6 +22,7 @@ ThemeMigrator/                  Theme Migrator
 DataQualityStudio/              Data Quality Studio
 DiagnosticsWorkbench/           Diagnostics Workbench
 ChartDesignerPro/               Chart Designer Pro
+DataverseActionStudio/          Dataverse Action Studio
 <ToolName>/                     one folder per tool
   <ToolName>.sln
   build/pack.ps1                local build + pack + push
@@ -28,7 +30,8 @@ ChartDesignerPro/               Chart Designer Pro
 .github/workflows/              one build/release workflow per tool
                                 (theme-migrator.yml, data-quality-studio.yml,
                                 diagnostics-workbench.yml,
-                                chart-designer-pro.yml)
+                                chart-designer-pro.yml,
+                                dataverse-action-studio.yml)
 ```
 
 ## Releasing a tool

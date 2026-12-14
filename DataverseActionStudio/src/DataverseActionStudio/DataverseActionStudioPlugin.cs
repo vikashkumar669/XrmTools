@@ -1,0 +1,26 @@
+﻿using System.ComponentModel.Composition;
+using XrmToolBox.Extensibility;
+using XrmToolBox.Extensibility.Interfaces;
+
+namespace DataverseActionStudio
+{
+    /// <summary>
+    /// XrmToolBox entry point (discovered through MEF).
+    /// Icons: Resources/icon32.png (SmallImageBase64) and Resources/icon80.png (BigImageBase64).
+    /// </summary>
+    [Export(typeof(IXrmToolBoxPlugin)),
+     ExportMetadata("Name", "Dataverse Action Studio"),
+     ExportMetadata("Description", "Run common Dataverse operations on one record through a guided flow: find the action, pick the record, validate, review the exact change and the environment, confirm, and inspect the result."),
+     ExportMetadata("SmallImageBase64", "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKVSURBVFhHtZdBaBNBFIb3IuhNvOjNW3ftJUJ3imJBaz1UwRKEEg+lVLAQqUjQghY9pAfbk5XsBoWChEDxUqiHInooKD0oBQ8FweAhiBDsoaIYkEYQRv8Js2zebHdnd5MHH4R5b+b9M/tmMmMYAdY34Fgmc6ZM5ha7gzPVz8onaR7FEGgx96fFXN4TbGfPYs49mleYZbuvlA49wrTd98fPVg56yU3m5mlQrzFtd9E3eyyNGhSHzJknSlsU/ax8zEBxUEdcRsaqvLj4RmmP4sSgkzUsu1Sgjrhsf9zht++/VtqjwA7B9y9SRxzKy1scNplfU3xRpBaQu7YqksPwGag/ilQC2Pll3vj2yxNA/TqkErC2/slLvvv9t+LXIbGAufkNLzkMRUhjdEgkAN+62Wx1CNh4W1fidEgkALOlVvu8K3ZDEChUOoYktgC55XQNRYpipeMkEuDfcjrW+vM3dPaxBNAtp2MLS5vKOBRtAf4tp2Ob774qYwShJWBo9JlSWJKtDw2aW5wJ6EPHCUJLQBhBKxPnPyG1AGw/v2FVaEwYqQTgAuK3JKdhKgH+bYmTMezfcHL8liBzeqmjPZUAbDNpM7MvFT/IXr7L65WjnK8bgubqIT4zMe35UwmQBVh9vq34AGbbWDniJZe0XhzgIxfmRYwQgHs67awDCrD+5ce+l1HMlCaXLNy8ImLaKzDgnqOdo0BSHLWXxlcUn2Tu+oSSWPKoMNaOs0sFAw8E2jkKFCDuBLTdz9DwQ7HcNDlAQSIGk5fvgqd0gDB0T7piPqckrz4Ylv6a9zrCD9N2dugA3SCXvcPLsxcF01dvtNttZ095rGYyjw9btluhA/SAmjVYOtWR3G9QhrciKrTb9LHSaMej9L/9A2XVPsBgdKTWAAAAAElFTkSuQmCC"),
+     ExportMetadata("BigImageBase64", "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVmSURBVHhe7ZxPaBxVHMf3IuhFxIseBHuxO83BFPqmVYz4pwq1h1KEkh6kVLAQUUpRDy32kIK2ILYxM4uRiMRCsYdCghTRQyCSQ0ug0IBgTiEIwR4qigFphMLId9bZ7v5+s7Pv7b4375fs/uCTw87M28knb97vN7/Aq1QMY3h44rHqnvjllDAe3xb8//sMhbUn6e9rJYK9k88FKpoKVLwWhHGynamq6E6g4plAxUepB+MYCmu7gzBaoF/SN6joNmYm9aIVVRVfYAP2KyqaevqlmYepo9zAGheoeI4N0udUVXwTbqgvFgN5BajoduFMHDy2Gqh4jnpLo54wci4YwFGTp6g/zL6b7MQBuaDUaXmUd4aTB+hJA4qphvFYQ2BaOOacJJXhF75kn5VPtNAQmFbf7ASZ7D90ORm/sMA+Lx0V3UvLmp17ooAdFMzyL3eSDz7+iX3uAyx9Fbyq0ANSqU0vJYhjY7PsmA+qYXS8gh/0gERG376WykPgMabHfYBOTgU/6AFphK9OJ+u//90QSI/7YssInL3+a0Pe3T/+Ycd9sSUEnjk335CHQBKh5/hCvECsdRsbmy0C539eZef5QrxAzDYal79bZuf5QrTArGShcbF2g53rC7ECm0sWGlKKaCBSIC1ZaEgpooFIgc0lS15IKaKBOIG0ZMkLeo1PRAnMK1loSCqigSiBeSULDUlFNBAjsF3JQkNSEQ1ECCwqWWhIKqKBd4GdShYakopo4F1gp5KFhqQiGngVqFOy0JBURANvAnVKlryQVEQDbwJ1ShZXceLk9+x+usWLQN2SxUXYzuKlCzQpWWwHZr3tf8iXKtC0ZLEZWG9drJ+lCjQtWWwGMj69HxuUJrCbksVW4A9H78cWpQjstmSxEatrf1pf95opRaCvkmXz3/vJwSNX2P3YxLlAnyXL+UuL7H5s41Sgz5KlrLaXM4E+SxZ8L76f3pMLnAn0WbJg5tP7cYUTgSMHvknXvl7pJnAdvR+XOBFoA5Q+prF0a52N4xqxAt/76AfqpzDw3zrMfDqOa8QKnP72FnVUGDZbVCaIFbh44zfqqG3YblGZIFag7qufixaVCSIF6iYQVy0qE0QK1E0grlpUJogUqJNAXLaoTBApsFMCcd2iMkGkwKIEYrtFNXr4w+TYkZPJ/tfOsWM6iBPYKYHYaFGdeeetZPmrHUlyvdLCxrVHksUvhlKp9Jp2iBNYlEB6bVGNvPJpKoiKy+PiqUPs+jzECWyXQHptUeERxQyjooqY//xZNg5FnMB2CaTXFtVS/AwTpAMedzpWM+IE5iWQXltU42OjTIwumLV49OmYGaIE5iUQGy2q1ZknmBgTitZDUQJpArHRogpf/IwJMaVoLRQlkCYQGy0q1HhUiCnrVx5n42aIEticQGy1qHpZ/5qh42ZkAsfoAR9kCcRmiwpFMZVhysrXT7FxM1KBEjbdyRKI7RbV8POXmBBTZj/Zx8ZtgC2gJOyZlSUQFy0qzCAqxYTz77/JxszYtTc6XMEeUNhEhh4sEyQQVy2qE0ffZVJ0QQLBLKZjZlT3TezItn7yumcgkoatdS+Pq+MjTI4OHRoLKw+2fvKcSHqt9zqBWZTXgSmi6NEF2GuxIRCP8VbaP6tb8FaxOfcQk9XM3auPdpp56b5ZbMtkbPvLTtyGHHzjbDJ9+vW0wZDJxFqHNw4IxtsLvYayK6xNtMjLIlDxj/TkAQQVr7HZl0W6g28Yr7CLBtSpP7q7qbeWSLfD64Mdy41R0b10uzudSPfLH+yp+oD6Y1s882ikmbneaPiLDdhHIGG0XfN0or4uRqf7am3EEqaiqcabhq3AgHj/w8zcnkTHTR/V/wBR4609mVzQxwAAAABJRU5ErkJggg=="),
+     ExportMetadata("BackgroundColor", "#E8EAF6"),
+     ExportMetadata("PrimaryFontColor", "#283593"),
+     ExportMetadata("SecondaryFontColor", "#5C6170")]
+    public class DataverseActionStudioPlugin : PluginBase
+    {
+        public override IXrmToolBoxPluginControl GetControl()
+        {
+            return new DataverseActionStudioControl();
+        }
+    }
+}
