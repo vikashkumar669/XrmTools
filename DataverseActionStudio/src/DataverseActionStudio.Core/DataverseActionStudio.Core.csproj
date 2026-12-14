@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application core: action registry, input models, validation pipeline, execution coordinator, safety policy, guided-flow
+    state and reporting. Plain C#, no XrmToolBox, Dataverse SDK or WinForms dependency, so it can be unit-tested anywhere.
+    The XrmToolBox plugin compiles these same source files into its own assembly (see DataverseActionStudio.csproj),
+    so the tool still ships as a single DLL in the Plugins folder.
+  -->
+  <PropertyGroup>
+    <!-- net48 only on Windows (what the plugin ships on); net8.0 is added elsewhere so the tests can run without .NET Framework -->
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net48</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' != 'Windows_NT'">net48;net8.0</TargetFrameworks>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>DataverseActionStudio</RootNamespace>
+    <AssemblyName>DataverseActionStudio.Core</AssemblyName>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+</Project>
